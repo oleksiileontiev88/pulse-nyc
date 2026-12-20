@@ -1,0 +1,295 @@
+{
+"Union Square Park, Manhattan, New York": [
+40.7360371,
+-73.9903229
+],
+"Tappen Park, Staten Island, New York": [
+40.6268484,
+-74.0768489
+],
+"Central Park, Manhattan, New York": [
+40.7827725,
+-73.9653627
+],
+"Madison Square Park, Manhattan, New York": [
+40.742203,
+-73.9879655
+],
+"Marcus Garvey Park, Manhattan, New York": [
+40.8044856,
+-73.943669
+],
+"Ruppert Park, Manhattan, New York": [
+40.780956,
+-73.9501485
+],
+"Father Duffy Square, Manhattan, New York": [
+40.7590621,
+-73.985167
+],
+"WOOSTER STREET, Manhattan, New York": [
+40.7267875,
+-73.9989212
+],
+"Times Square, Manhattan, New York": [
+40.7570095,
+-73.9859724
+],
+"Prospect Park, Brooklyn, New York": [
+40.6617743,
+-73.9710896
+],
+"Columbus Park, Brooklyn, New York": [
+40.6936636,
+-73.9900105
+],
+"Torsney Playground, Queens, New York": [
+40.7473394,
+-73.9218637
+],
+"Abingdon Square, Manhattan, New York": [
+40.7373286,
+-74.005026
+],
+"ISHAM STREET, Manhattan, New York": [
+40.869439,
+-73.9206085
+],
+"Washington Market Park, Manhattan, New York": [
+40.7170271,
+-74.0116027
+],
+"Fort Greene Park, Brooklyn, New York": [
+40.6914756,
+-73.9756224
+],
+"McCarren Park, Brooklyn, New York": [
+40.7211592,
+-73.9528793
+],
+"Richard Tucker Square, Manhattan, New York": [
+40.7733738,
+-73.9819555
+],
+"EAST   82 STREET, Manhattan, New York": [
+40.7756481,
+-73.9544775
+],
+"Randall's Island Park, Manhattan, New York": [
+40.793939,
+-73.9176102
+],
+"Inwood Hill Park, Manhattan, New York": [
+40.8722736,
+-73.9254271
+],
+"WEST   23 STREET, Manhattan, New York": [
+40.7474289,
+-74.0040709
+],
+"WEST   19 STREET, Manhattan, New York": [
+40.740965,
+-73.9958313
+],
+"MOUNT MORRIS PARK WEST, Manhattan, New York": [
+40.8051488,
+-73.9452632
+],
+"St. Mary's Park, Bronx, New York": [
+40.8115785,
+-73.9123996
+],
+"Morningside Park, Manhattan, New York": [
+40.8060208,
+-73.9587048
+],
+"PRINCE STREET, Manhattan, New York": [
+40.724329,
+-73.997702
+],
+"Washington Square Park, Manhattan, New York": [
+40.7308955,
+-73.9976
+],
+"Dante Park, Manhattan, New York": [
+40.7718951,
+-73.9825256
+],
+"Bell Tower Park, Bronx, New York": [
+40.8892474,
+-73.9083807
+],
+"Loreto Playground, Bronx, New York": [
+40.8490518,
+-73.852108
+],
+"Canarsie Park, Brooklyn, New York": [
+40.6273322,
+-73.8952821
+],
+"Highland Park, Queens, New York": [
+40.6871747,
+-73.8877422
+],
+"Crotona Park, Bronx, New York": [
+40.8388132,
+-73.8923985
+],
+"34 AVENUE, Queens, New York": [
+40.7353506,
+-73.8809749
+],
+"Crocheron Park, Queens, New York": [
+40.7718748,
+-73.7668645
+],
+"Shore Road Park, Brooklyn, New York": [
+40.6250872,
+-74.0410394
+],
+"Baisley Pond Park, Queens, New York": [
+40.6759206,
+-73.7849649
+],
+"Marine Park, Brooklyn, New York": [
+40.6055793,
+-73.9341972
+],
+"Calvert Vaux Park, Brooklyn, New York": [
+40.5850418,
+-73.9943969
+],
+"Soundview Park, Bronx, New York": [
+40.8153759,
+-73.8711061
+],
+"Astoria Park, Queens, New York": [
+40.7788277,
+-73.9226552
+],
+"LaTourette Park & Golf Course, Staten Island, New York": null,
+"Lou Gehrig Plaza, Bronx, New York": [
+40.8270676,
+-73.9233746
+],
+"PELL STREET, Manhattan, New York": [
+40.7148222,
+-73.9980176
+],
+"Rockaway Beach Boardwalk, Queens, New York": [
+40.584095,
+-73.8133767
+],
+"Wolfe's Pond Park, Staten Island, New York": [
+40.5247505,
+-74.1946167
+],
+"Hawkins Park, Bronx, New York": [
+40.8466107,
+-73.7864996
+],
+"Forest Park, Queens, New York": [
+40.7032323,
+-73.8461216
+],
+"Silver Lake Park, Staten Island, New York": [
+40.6270114,
+-74.0948412
+],
+"Van Cortlandt Park, Bronx, New York": [
+40.8970755,
+-73.8865797
+],
+"Alley Pond Park, Queens, New York": [
+40.7503214,
+-73.7421178
+],
+"Mill Pond Park, Bronx, New York": [
+40.8226862,
+-73.9317594
+],
+"Queensbridge Park, Queens, New York": [
+40.7565374,
+-73.9485481
+],
+"MADISON AVENUE, Manhattan, New York": [
+40.8001393,
+-73.9447383
+],
+"Brookville Park, Queens, New York": [
+40.6586906,
+-73.7461642
+],
+"Maria Hernandez Park, Brooklyn, New York": [
+40.7031656,
+-73.923867
+],
+"GREENE STREET, Manhattan, New York": [
+40.7297353,
+-73.9953538
+],
+"Kensington Plaza, Brooklyn, New York": null,
+"BLEECKER STREET, Manhattan, New York": [
+40.7354802,
+-74.0049841
+],
+"Monsignor Raul Del Valle Square, Bronx, New York": [
+40.8207673,
+-73.8907527
+],
+"WEST  125 STREET, Manhattan, New York": [
+40.7654422,
+-73.9775249
+],
+"Pelham Bay Park and Orchard Beach, Bronx, New York": null,
+"Thomas Paine Park (Foley Square), Manhattan, New York": [
+40.7150427,
+-74.0024077
+],
+"Dag Hammarskjold Plaza, Manhattan, New York": [
+40.7523699,
+-73.9688887
+],
+"Mitchell Square, Manhattan, New York": null,
+"White Playground, Manhattan, New York": [
+40.7916291,
+-73.9458751
+],
+"Space Time Playground, Bronx, New York": [
+40.8223363,
+-73.8598558
+],
+"WEST BROADWAY, Manhattan, New York": [
+40.7141301,
+-74.0103701
+],
+"Tompkins Square Park, Manhattan, New York": [
+40.7264858,
+-73.9816843
+],
+"Marcy Avenue Plaza, Brooklyn, New York": null,
+"Langston Hughes Playground (St. Nicholas Playground North), Manhattan, New York": null,
+"Pelham Parkway, Bronx, New York": [
+40.857229,
+-73.8676281
+],
+"Brower Park (PS 289 - Playground Only), Brooklyn, New York": null,
+"CC Moore Homestead Playground, Queens, New York": null,
+"EAST   42 STREET, Manhattan, New York": [
+40.7518584,
+-73.9770538
+],
+"Underhill Avenue Plaza, Brooklyn, New York": null,
+"BROADWAY, Manhattan, New York": [
+40.8286078,
+-73.948752
+],
+"643 PARK AVENUE, Manhattan, New York": [
+40.7672334,
+-73.9655036
+],
+"CORTELYOU ROAD, Brooklyn, New York": [
+40.640927,
+-73.963891
+]
+}
