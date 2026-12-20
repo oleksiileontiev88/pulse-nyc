@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pulse NYC</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<meta name="theme-color" content="#0f1115">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.4 -apple-system,Segoe UI,Roboto,sans-serif;background:#0f1115;color:#e8e8ea;height:100vh;display:flex;flex-direction:column}
+header{padding:10px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #23262d}
+h1{font-size:18px;margin:0}h1 span{color:#ff5a5f}
+.sub{color:#8b8f98;font-size:12px}
+.bar{display:flex;gap:6px;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid #23262d}
+.chip{border:1px solid #2f333b;background:#171a20;color:#e8e8ea;border-radius:99px;padding:5px 12px;cursor:pointer;font-size:13px}
+.chip.on{background:#ff5a5f;border-color:#ff5a5f;color:#fff}
+main{flex:1;display:flex;min-height:0}
+#list{width:380px;overflow:auto;border-right:1px solid #23262d}
+#map{flex:1}
+.day{position:sticky;top:0;background:#0f1115;padding:8px 14px;font-weight:600;color:#ff5a5f;border-bottom:1px solid #23262d}
+.card{padding:10px 14px;border-bottom:1px solid #1b1e24;cursor:pointer}
+.card:hover,.card.sel{background:#171a20}
+.card b{display:block}
+.meta{color:#8b8f98;font-size:13px}
+.tag{display:inline-block;font-size:11px;border-radius:4px;padding:1px 6px;margin-right:4px;background:#23262d}
+.free{background:#1f4d2e;color:#7ee2a0}.road{background:#5a3a12;color:#ffc069}
+.acts{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
+.acts a{font-size:12px;color:#fff;background:#2a2e36;border-radius:6px;padding:4px 9px;text-decoration:none}
+.acts a:hover{background:#ff5a5f}
+.empty{padding:30px 14px;color:#8b8f98}
+.pin{width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 4px #000a}
+@media(max-width:760px){main{flex-direction:column-reverse}#list{width:100%;height:50%;border:0}#map{height:50%;flex:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Pulse <span>NYC</span></h1>
+  <div class="sub" id="upd"></div>
+  <button class="chip" id="near" style="margin-left:auto">📍 Рядом со мной</button>
+</header>
+<div class="bar" id="days"></div>
+<div class="bar" id="cats"></div>
+<main><div id="list"></div><div id="map"></div></main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const CAT={all:["Всё","#888"],music:["🎵 Музыка","#b06cff"],art:["🎨 Искусство","#ff7ab8"],food:["🥕 Рынки и еда","#7ed957"],
+  outdoor:["🌳 На воздухе","#3fc1c9"],family:["🧸 С детьми","#ffd166"],sport:["🏃 Спорт","#4ea8ff"],street:["🚧 Улицы закрыты","#ff9f1c"],other:["✨ Другое","#aaa"]};
+const st={day:"today",cat:"all",free:false,me:null,sel:null};
+let EV=[],markers={};
+const map=L.map("map").setView([40.73,-73.96],11);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
+const layer=L.layerGroup().addTo(map);
+let meMarker=null;
+
+const pad=n=>String(n).padStart(2,"0"),ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+function dayKey(k){const d=new Date();if(k==="tomorrow")d.setDate(d.getDate()+1);return ymd(d)}
+function weekend(){const o=[],d=new Date();for(let i=0;i<14;i++){const x=new Date(d);x.setDate(d.getDate()+i);if([0,6].includes(x.getDay()))o.push(ymd(x));if(o.length==2)break}return o}
+function inDay(e,k){
+  if(k==="week")return true;
+  const days=k==="weekend"?weekend():[dayKey(k)];
+  const s=e.start.slice(0,10),en=(e.end||e.start).slice(0,10);
+  return days.some(d=>s<=d&&d<=en);
+}
+function hhmm(s){return s&&s.length>10?s.slice(11,16):""}
+function timeStr(e){const a=hhmm(e.start),b=hhmm(e.end);if(a==="00:00")return "весь день";return b&&b!==a&&e.end.slice(0,10)===e.start.slice(0,10)?`${a}–${b}`:a}
+function dayName(s){return new Date(s+"T12:00").toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"})}
+function km(a,b){const R=6371,r=x=>x*Math.PI/180,dl=r(b[0]-a[0]),dn=r(b[1]-a[1]);
+  const h=Math.sin(dl/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function esc(s){return String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+function chips(){
+  const days={today:"Сегодня",tomorrow:"Завтра",weekend:"Выходные",week:"2 недели"};
+  document.getElementById("days").innerHTML=Object.entries(days).map(([k,v])=>`<button class="chip ${st.day===k?"on":""}" data-d="${k}">${v}</button>`).join("")
+    +`<button class="chip ${st.free?"on":""}" data-free="1">💚 Бесплатно</button>`;
+  document.getElementById("cats").innerHTML=Object.entries(CAT).map(([k,v])=>`<button class="chip ${st.cat===k?"on":""}" data-c="${k}">${v[0]}</button>`).join("");
+}
+document.addEventListener("click",ev=>{
+  const b=ev.target.closest(".chip");if(!b)return;
+  if(b.dataset.d)st.day=b.dataset.d;else if(b.dataset.c)st.cat=b.dataset.c;else if(b.dataset.free)st.free=!st.free;else return;
+  render();
+});
+document.getElementById("near").onclick=()=>navigator.geolocation.getCurrentPosition(p=>{
+  st.me=[p.coords.latitude,p.coords.longitude];
+  if(meMarker)meMarker.remove();
+  meMarker=L.circleMarker(st.me,{radius:8,color:"#fff",fillColor:"#4ea8ff",fillOpacity:1}).addTo(map).bindTooltip("Вы здесь");
+  map.setView(st.me,13);render();
+},()=>alert("Не удалось определить место. Разрешите геолокацию в браузере."));
+
+function render(){
+  chips();
+  const list=EV.filter(e=>inDay(e,st.day)&&(st.cat==="all"||e.cat===st.cat)&&(!st.free||e.free));
+  if(st.me)list.forEach(e=>e.d=km(st.me,[e.lat,e.lng]));
+  list.sort((a,b)=>st.me&&st.day!=="week"?a.d-b.d:a.start.localeCompare(b.start));
+  layer.clearLayers();markers={};
+  const el=document.getElementById("list");
+  if(!list.length){el.innerHTML='<div class="empty">В этот день ничего не нашлось. Попробуйте «2 недели» или другую категорию.</div>';return}
+  let html="",last="";
+  for(const e of list){
+    const d=e.start.slice(0,10);
+    if(st.day==="week"&&d!==last){html+=`<div class="day">${dayName(d)}</div>`;last=d}
+    const dest=`${e.lat},${e.lng}`;
+    html+=`<div class="card" id="c-${e.id.replace(/\W/g,"")}" data-id="${esc(e.id)}">
+      <b>${esc(e.title)}</b>
+      <div class="meta">🕐 ${timeStr(e)} · 📍 ${esc(e.place||e.address)}${e.d!=null?` · ${e.d.toFixed(1)} км`:""}</div>
+      <div class="meta"><span class="tag ${e.free?"free":""}">${esc(e.price)}</span>${e.closure?'<span class="tag road">перекрытие улицы</span>':""}${esc(e.desc)}</div>
+      <div class="acts">
+        <a target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=transit">Google Maps</a>
+        <a target="_blank" href="https://waze.com/ul?ll=${dest}&navigate=yes">Waze</a>
+        ${e.url?`<a target="_blank" href="${esc(e.url)}">Подробнее</a>`:""}
+      </div></div>`;
+    const col=(CAT[e.cat]||CAT.other)[1];
+    const m=L.marker([e.lat,e.lng],{icon:L.divIcon({className:"",html:`<div class="pin" style="background:${col}"></div>`,iconSize:[14,14]})})
+      .addTo(layer).bindPopup(`<b>${esc(e.title)}</b><br>${timeStr(e)}<br>${esc(e.place)}`);
+    m.on("click",()=>select(e.id,false));markers[e.id]=m;
+  }
+  el.innerHTML=html;
+  const pts=list.map(e=>[e.lat,e.lng]);if(st.me)pts.push(st.me);
+  if(pts.length)map.fitBounds(pts,{padding:[30,30],maxZoom:14});
+}
+document.getElementById("list").onclick=ev=>{
+  if(ev.target.closest(".acts"))return;
+  const c=ev.target.closest(".card");if(c)select(c.dataset.id,true);
+};
+function select(id,pan){
+  document.querySelectorAll(".card.sel").forEach(x=>x.classList.remove("sel"));
+  const c=document.getElementById("c-"+id.replace(/\W/g,""));
+  if(c){c.classList.add("sel");if(!pan)c.scrollIntoView({block:"center",behavior:"smooth"})}
+  const m=markers[id];if(m&&pan){map.setView(m.getLatLng(),Math.max(map.getZoom(),15));m.openPopup()}
+}
+fetch("events.json?"+Date.now()).then(r=>r.json()).then(j=>{
+  EV=j.events;
+  document.getElementById("upd").textContent=(j.demo?"ДЕМО-данные · ":"")+"обновлено "+j.updated+" · "+EV.length+" событий";
+  render();
+}).catch(()=>{document.getElementById("list").innerHTML='<div class="empty">Не удалось загрузить события.</div>'});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>
